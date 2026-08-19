@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Study Templates — Client Proposal Kit</title>
+  <style>
+:root {
+  --ink: #141821; --ground: #faf9f7; --paper: #fff; --steel: #3d5a80; --coral: #d96b4e;
+  --text: #1d1f24; --text-muted: #5a5d63; --border: #d6d3cc; --code-bg: #f0efeb;
+  --quote-border: #d96b4e; --quote-bg: #fdf6f3;
+  --font-display: Georgia, 'Noto Serif', 'Times New Roman', serif;
+  --font-body: -apple-system, 'Segoe UI', system-ui, Roboto, Helvetica, Arial, sans-serif;
+  --max-w: 760px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #edece8; --ground: #111520; --paper: #1a1f2e; --steel: #7ba4d4; --coral: #e0845f;
+    --text: #dddbd7; --text-muted: #8a8d94; --border: #2a2f3d; --code-bg: #161b28;
+    --quote-border: #e0845f; --quote-bg: #1e1a17;
+  }
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: var(--font-body); color: var(--text); background: var(--ground); line-height: 1.7; -webkit-font-smoothing: antialiased; max-width: var(--max-w); margin: 0 auto; padding: 48px 28px 80px; }
+h1 { font-family: var(--font-display); font-size: 1.8rem; font-weight: 400; letter-spacing: -0.02em; margin: 48px 0 16px; line-height: 1.25; }
+h2 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 400; letter-spacing: -0.015em; margin: 40px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); line-height: 1.3; }
+h3 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 400; margin: 32px 0 8px; line-height: 1.35; }
+h4 { font-size: 0.95rem; font-weight: 700; margin: 24px 0 6px; }
+p { margin: 0 0 16px; font-size: 0.95rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+ul { margin: 0 0 16px; padding-left: 24px; font-size: 0.95rem; }
+li { margin-bottom: 6px; line-height: 1.6; }
+em { font-style: italic; }
+blockquote { border-left: 3px solid var(--quote-border); background: var(--quote-bg); padding: 16px 20px; margin: 0 0 20px; border-radius: 0 4px 4px 0; font-size: 0.92rem; }
+blockquote p:last-child { margin-bottom: 0; }
+.product-header { margin-bottom: 48px; padding-bottom: 24px; border-bottom: 2px solid var(--steel); }
+.product-header .brand { font-family: var(--font-display); font-size: 0.8rem; color: var(--text-muted); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 4px; }
+.product-header h1 { margin: 0; }
+.table-wrap { overflow-x: auto; margin: 0 0 20px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; line-height: 1.5; }
+thead th { text-align: left; font-weight: 700; padding: 10px 14px; border-bottom: 2px solid var(--steel); white-space: nowrap; }
+tbody td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:nth-child(even) { background: var(--code-bg); }
+td[contenteditable="true"] { outline: none; min-width: 100px; transition: background 0.15s; }
+td[contenteditable="true"]:hover { background: var(--code-bg); }
+td[contenteditable="true"]:focus { background: var(--quote-bg); box-shadow: inset 0 0 0 2px var(--steel); }
+td[contenteditable="true"].placeholder { color: var(--text-muted); font-style: italic; }
+textarea.field { width: 100%; min-height: 80px; padding: 12px 16px; font-family: var(--font-body); font-size: 0.92rem; line-height: 1.6; color: var(--text); background: var(--paper); border: 1px solid var(--border); border-radius: 4px; resize: vertical; margin: 8px 0 20px; outline: none; }
+textarea.field:focus { border-color: var(--steel); box-shadow: 0 0 0 2px rgba(61,90,128,0.15); }
+textarea.field::placeholder { color: var(--text-muted); font-style: italic; }
+.toolbar { position: sticky; top: 0; z-index: 50; background: var(--ground); border-bottom: 1px solid var(--border); padding: 10px 28px; margin: -48px -28px 32px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.toolbar-left { display: flex; align-items: center; gap: 12px; }
+.toolbar-right { display: flex; align-items: center; gap: 12px; }
+.toolbar button { font-family: var(--font-body); font-size: 0.82rem; font-weight: 600; padding: 7px 16px; border-radius: 4px; border: 1px solid var(--border); background: var(--paper); color: var(--text); cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+.toolbar button:hover { background: var(--code-bg); border-color: var(--steel); }
+.toolbar button.primary { background: var(--steel); color: #fff; border-color: var(--steel); }
+.toolbar button.primary:hover { background: var(--coral); border-color: var(--coral); }
+#save-indicator { font-size: 0.78rem; color: var(--text-muted); opacity: 0; transition: opacity 0.3s; }
+#save-indicator.visible { opacity: 1; }
+.product-footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--text-muted); }
+@media print { body { background: #fff; color: #000; max-width: none; padding: 0; } .toolbar { display: none; } h2 { border-bottom-color: #ccc; } thead th { border-bottom-color: #000; } .product-header { border-bottom-color: #000; } }
+@media (max-width: 480px) { body { padding: 24px 16px 48px; } .toolbar { margin: -24px -16px 24px; padding: 10px 16px; } h1 { font-size: 1.5rem; } h2 { font-size: 1.2rem; } table { font-size: 0.82rem; } thead th, tbody td { padding: 8px 10px; } }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar" id="toolbar">
+    <div class="toolbar-left">
+      <span id="save-indicator"></span>
+    </div>
+    <div class="toolbar-right">
+      <button id="btn-clear">Clear All</button>
+      <button id="btn-print" class="primary">Save / Print PDF</button>
+    </div>
+  </div>
+
+  <div class="product-header">
+    <div class="brand">Governoble.online</div>
+    <h1>Case Study &amp; Social Proof Templates</h1>
+  </div>
+
+  <p>Case studies are proposals for future clients written in the voice of past clients. They answer the only question a prospect actually has: "Has this worked for someone like me?"</p>
+
+  <hr>
+
+  <h2>Template 1: Full Case Study — Problem / Solution / Results</h2>
+
+  <p>The classic structure. Use this for your website, sales materials, or as a leave-behind after a discovery call.</p>
+
+  <textarea class="field" placeholder="Headline — Lead with the result, not the client name&#10;Example: &quot;How a 12-person agency cut onboarding time from 3 weeks to 4 days&quot;" style="min-height:50px"></textarea>
+
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        <tr><td><strong>Client</strong></td><td contenteditable="true" data-placeholder="Company Name (or &quot;A [industry] company&quot; if anonymous)"></td></tr>
+        <tr><td><strong>Industry</strong></td><td contenteditable="true" data-placeholder="Industry"></td></tr>
+        <tr><td><strong>Company size</strong></td><td contenteditable="true" data-placeholder="X employees / $X revenue"></td></tr>
+        <tr><td><strong>Service provided</strong></td><td contenteditable="true" data-placeholder="What you did"></td></tr>
+        <tr><td><strong>Timeline</strong></td><td contenteditable="true" data-placeholder="How long the engagement lasted"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>The Challenge</h4>
+  <textarea class="field" placeholder="2-3 paragraphs describing the client's situation before they hired you. Use specific details — numbers, pain points, consequences.&#10;&#10;Questions to answer:&#10;- What was the problem?&#10;- How long had it existed?&#10;- What had they tried before?&#10;- What was the cost of inaction?" style="min-height:120px"></textarea>
+
+  <h4>The Solution</h4>
+  <textarea class="field" placeholder="2-3 paragraphs describing what you did. Focus on your approach and reasoning, not just a list of tasks.&#10;&#10;Questions to answer:&#10;- What was your approach?&#10;- Why did you choose this path over alternatives?&#10;- What did the process look like from the client's perspective?&#10;- Were there any surprises or pivots along the way?" style="min-height:120px"></textarea>
+
+  <h4>The Results</h4>
+
+  <p><strong>By the numbers:</strong></p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Metric</th><th>Before</th><th>After</th><th>Change</th></tr></thead>
+      <tbody>
+        <tr><td contenteditable="true" data-placeholder="Key metric 1"></td><td contenteditable="true" data-placeholder="Value"></td><td contenteditable="true" data-placeholder="Value"></td><td contenteditable="true" data-placeholder="+/- X%"></td></tr>
+        <tr><td contenteditable="true" data-placeholder="Key metric 2"></td><td contenteditable="true" data-placeholder="Value"></td><td contenteditable="true" data-placeholder="Value"></td><td contenteditable="true" data-placeholder="+/- X%"></td></tr>
+        <tr><td contenteditable="true" data-placeholder="Key metric 3"></td><td contenteditable="true" data-placeholder="Value"></td><td contenteditable="true" data-placeholder="Value"></td><td contenteditable="true" data-placeholder="+/- X%"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>What changed:</strong></p>
+  <textarea class="field" placeholder="- Qualitative outcome 1 (e.g., &quot;The CEO stopped being the bottleneck for every hiring decision&quot;)&#10;- Qualitative outcome 2&#10;- Qualitative outcome 3" style="min-height:60px"></textarea>
+
+  <h4>Client Testimonial</h4>
+  <textarea class="field" placeholder="&quot;[Direct quote from the client about the experience and results. Use their exact words — don't polish it into corporate speak.]&quot;&#10;&#10;— Name, Title, Company" style="min-height:60px"></textarea>
+
+  <hr>
+
+  <h2>Template 2: Short Case Study — One-Page Format</h2>
+
+  <p>Use this when you need something concise for a proposal appendix, pitch deck, or social media.</p>
+
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        <tr><td><strong>Client / Industry</strong></td><td contenteditable="true" data-placeholder="Client or industry — one-line result"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Challenge:</strong></p>
+  <textarea class="field" placeholder="1-2 sentences — what was broken" style="min-height:40px"></textarea>
+
+  <p><strong>What we did:</strong></p>
+  <textarea class="field" placeholder="1-2 sentences — your approach" style="min-height:40px"></textarea>
+
+  <p><strong>Results:</strong></p>
+  <textarea class="field" placeholder="- Metric 1 — the big number&#10;- Metric 2&#10;- Metric 3" style="min-height:60px"></textarea>
+
+  <p><strong>Client said:</strong></p>
+  <textarea class="field" placeholder="&quot;[One-sentence testimonial]&quot; — Name, Title" style="min-height:40px"></textarea>
+
+  <hr>
+
+  <h2>Template 3: Testimonial Collection Email</h2>
+
+  <p>Send this to clients you've done good work for. Most happy clients are willing to give a testimonial — they just need to be asked.</p>
+
+  <blockquote>
+    <p><strong>Subject:</strong> Quick favor — would mean a lot</p>
+    <p>Hi [Name],</p>
+    <p>I really enjoyed working with you on [project], and I'm glad it [reference a specific result or positive outcome].</p>
+    <p>I'm putting together some case studies and client stories for my website, and I'd love to include our work together. Would you be open to answering a few quick questions? It shouldn't take more than 5-10 minutes.</p>
+    <p>Here's what I'm looking for:</p>
+    <p>1. What was the situation before we worked together? What prompted you to look for help?<br>
+    2. What was the experience of working with me/us like?<br>
+    3. What results have you seen? (Even rough numbers or directional outcomes are great.)<br>
+    4. Would you recommend [my company] to someone in a similar situation? Why?</p>
+    <p>Feel free to reply in a few bullet points — I don't need polished paragraphs. I'll draft something up and send it to you for approval before anything goes public.</p>
+    <p>No pressure at all if the timing doesn't work. Either way, I appreciate the trust you placed in me.</p>
+    <p>[Your Name]</p>
+  </blockquote>
+
+  <h3>Follow-Up if No Response (7 days later)</h3>
+  <blockquote>
+    <p>Hi [Name],</p>
+    <p>Just bumping this in case it got buried. Totally understand if you're swamped — happy to keep it super simple.</p>
+    <p>If writing feels like too much, I could also send you 3 questions to answer on a quick call (10 min max). I'll do all the writing afterward.</p>
+    <p>[Your Name]</p>
+  </blockquote>
+
+  <hr>
+
+  <h2>Template 4: Client Reference List</h2>
+
+  <p>Keep this updated and ready to share when a prospect asks, "Can I talk to one of your past clients?"</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Client</th><th>Contact</th><th>Project</th><th>Highlights</th><th>Best for prospects who...</th></tr></thead>
+      <tbody>
+        <tr><td contenteditable="true" data-placeholder="Company 1"></td><td contenteditable="true" data-placeholder="Name, Title, email/phone"></td><td contenteditable="true" data-placeholder="Brief description"></td><td contenteditable="true" data-placeholder="Key result"></td><td contenteditable="true" data-placeholder="...are in the same industry"></td></tr>
+        <tr><td contenteditable="true" data-placeholder="Company 2"></td><td contenteditable="true" data-placeholder="Name, Title, email/phone"></td><td contenteditable="true" data-placeholder="Brief description"></td><td contenteditable="true" data-placeholder="Key result"></td><td contenteditable="true" data-placeholder="...have a similar challenge"></td></tr>
+        <tr><td contenteditable="true" data-placeholder="Company 3"></td><td contenteditable="true" data-placeholder="Name, Title, email/phone"></td><td contenteditable="true" data-placeholder="Brief description"></td><td contenteditable="true" data-placeholder="Key result"></td><td contenteditable="true" data-placeholder="...are a similar size"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Before sharing:</strong> Always ask the reference for permission, brief them on who will be calling, and follow up with a thank you after the reference call.</p>
+
+  <hr>
+
+  <h2>Tips</h2>
+  <ul>
+    <li><strong>Results first, process second.</strong> Nobody reads a case study for the methodology. Lead with the numbers.</li>
+    <li><strong>Be specific.</strong> "Increased revenue" is forgettable. "Increased monthly recurring revenue by 40% in 90 days" is a case study people share.</li>
+    <li><strong>One case study per prospect persona.</strong> Match the case study to the prospect.</li>
+    <li><strong>Get written permission.</strong> Before publishing any case study, get the client's written approval on the final version.</li>
+    <li><strong>Ask for testimonials while you're still top of mind.</strong> The best time is right after a successful delivery.</li>
+    <li><strong>Use their words, not yours.</strong> When a client says "You guys saved our ass during Q4," that's more powerful than any marketing copy.</li>
+  </ul>
+
+  <div class="product-footer">
+    &copy; 2026 Governoble. All rights reserved.
+  </div>
+
+  <script>
+(function() {
+  var STORAGE_KEY = 'governoble_' + document.title.replace(/[^a-z0-9]/gi, '_');
+  function saveState() {
+    var state = {};
+    document.querySelectorAll('[contenteditable="true"]').forEach(function(el, i) {
+      if (!el.classList.contains('placeholder') && el.textContent.trim()) state['edit_' + i] = el.innerHTML;
+    });
+    document.querySelectorAll('textarea').forEach(function(el, i) { state['textarea_' + i] = el.value; });
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); showSaveIndicator(); } catch(e) {}
+  }
+  function restoreState() {
+    var stored;
+    try { stored = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch(e) {}
+    if (!stored) return;
+    document.querySelectorAll('[contenteditable="true"]').forEach(function(el, i) {
+      if (stored['edit_' + i]) { el.innerHTML = stored['edit_' + i]; el.classList.remove('placeholder'); }
+    });
+    document.querySelectorAll('textarea').forEach(function(el, i) {
+      if (stored['textarea_' + i]) el.value = stored['textarea_' + i];
+    });
+  }
+  function showSaveIndicator() {
+    var el = document.getElementById('save-indicator');
+    if (!el) return;
+    el.textContent = 'Saved'; el.classList.add('visible');
+    setTimeout(function() { el.classList.remove('visible'); }, 1500);
+  }
+  var saveTimeout;
+  function debouncedSave() { clearTimeout(saveTimeout); saveTimeout = setTimeout(saveState, 800); }
+  function setupPlaceholders() {
+    document.querySelectorAll('[contenteditable="true"]').forEach(function(el) {
+      var ph = el.getAttribute('data-placeholder');
+      if (!ph) return;
+      if (!el.textContent.trim()) { el.textContent = ph; el.classList.add('placeholder'); }
+      el.addEventListener('focus', function() {
+        if (el.classList.contains('placeholder')) { el.textContent = ''; el.classList.remove('placeholder'); }
+      });
+      el.addEventListener('blur', function() {
+        if (!el.textContent.trim()) { el.textContent = ph; el.classList.add('placeholder'); }
+      });
+    });
+  }
+  function setupToolbar() {
+    document.getElementById('btn-print').addEventListener('click', function() { window.print(); });
+    document.getElementById('btn-clear').addEventListener('click', function() {
+      if (!confirm('Clear all entries and start fresh? This cannot be undone.')) return;
+      document.querySelectorAll('[contenteditable="true"]').forEach(function(el) {
+        el.innerHTML = '';
+        var ph = el.getAttribute('data-placeholder');
+        if (ph) { el.textContent = ph; el.classList.add('placeholder'); }
+      });
+      document.querySelectorAll('textarea').forEach(function(el) { el.value = ''; });
+      try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+    });
+  }
+  function init() {
+    setupPlaceholders(); setupToolbar(); restoreState();
+    document.addEventListener('input', function(e) {
+      if (e.target.matches('[contenteditable], textarea')) debouncedSave();
+    });
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+  </script>
+</body>
+</html>

@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discovery Questionnaire — Client Proposal Kit</title>
+  <style>
+/* Governoble.online — Product Stylesheet */
+:root {
+  --ink: #141821;
+  --ground: #faf9f7;
+  --paper: #fff;
+  --steel: #3d5a80;
+  --coral: #d96b4e;
+  --text: #1d1f24;
+  --text-muted: #5a5d63;
+  --border: #d6d3cc;
+  --code-bg: #f0efeb;
+  --quote-border: #d96b4e;
+  --quote-bg: #fdf6f3;
+  --check-color: #3d5a80;
+  --font-display: Georgia, 'Noto Serif', 'Times New Roman', serif;
+  --font-body: -apple-system, 'Segoe UI', system-ui, Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'Cascadia Code', 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+  --max-w: 760px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #edece8;
+    --ground: #111520;
+    --paper: #1a1f2e;
+    --steel: #7ba4d4;
+    --coral: #e0845f;
+    --text: #dddbd7;
+    --text-muted: #8a8d94;
+    --border: #2a2f3d;
+    --code-bg: #161b28;
+    --quote-border: #e0845f;
+    --quote-bg: #1e1a17;
+    --check-color: #7ba4d4;
+  }
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--ground);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 48px 28px 80px;
+}
+
+/* Typography */
+h1 { font-family: var(--font-display); font-size: 1.8rem; font-weight: 400; letter-spacing: -0.02em; margin: 48px 0 16px; line-height: 1.25; }
+h2 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 400; letter-spacing: -0.015em; margin: 40px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); line-height: 1.3; }
+h3 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 400; margin: 32px 0 8px; line-height: 1.35; }
+h4 { font-size: 0.95rem; font-weight: 700; margin: 24px 0 6px; }
+p { margin: 0 0 16px; font-size: 0.95rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+ul, ol { margin: 0 0 16px; padding-left: 24px; font-size: 0.95rem; }
+li { margin-bottom: 6px; line-height: 1.6; }
+
+/* Header */
+.product-header { margin-bottom: 48px; padding-bottom: 24px; border-bottom: 2px solid var(--steel); }
+.product-header .brand { font-family: var(--font-display); font-size: 0.8rem; color: var(--text-muted); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 4px; }
+.product-header h1 { margin: 0; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 0 0 20px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; line-height: 1.5; }
+thead th { text-align: left; font-weight: 700; padding: 10px 14px; border-bottom: 2px solid var(--steel); white-space: nowrap; }
+tbody td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:nth-child(even) { background: var(--code-bg); }
+
+/* Blockquotes */
+blockquote { border-left: 3px solid var(--quote-border); background: var(--quote-bg); padding: 16px 20px; margin: 0 0 20px; border-radius: 0 4px 4px 0; font-size: 0.92rem; }
+blockquote p:last-child { margin-bottom: 0; }
+
+/* Editable cells */
+td[contenteditable="true"] {
+  outline: none;
+  min-width: 100px;
+  transition: background 0.15s;
+}
+td[contenteditable="true"]:hover {
+  background: var(--code-bg);
+}
+td[contenteditable="true"]:focus {
+  background: var(--quote-bg);
+  box-shadow: inset 0 0 0 2px var(--steel);
+}
+td[contenteditable="true"].placeholder {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Textareas */
+textarea.field {
+  width: 100%;
+  min-height: 80px;
+  padding: 12px 16px;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  resize: vertical;
+  margin: 8px 0 20px;
+  outline: none;
+}
+textarea.field:focus {
+  border-color: var(--steel);
+  box-shadow: 0 0 0 2px rgba(61,90,128,0.15);
+}
+textarea.field::placeholder {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Toolbar */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--ground);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 28px;
+  margin: -48px -28px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.toolbar-left { display: flex; align-items: center; gap: 12px; }
+.toolbar-right { display: flex; align-items: center; gap: 12px; }
+.toolbar button {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.toolbar button:hover {
+  background: var(--code-bg);
+  border-color: var(--steel);
+}
+.toolbar button.primary {
+  background: var(--steel);
+  color: #fff;
+  border-color: var(--steel);
+}
+.toolbar button.primary:hover {
+  background: var(--coral);
+  border-color: var(--coral);
+}
+#save-indicator {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+#save-indicator.visible { opacity: 1; }
+
+/* Footer */
+.product-footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--text-muted); }
+
+/* Print */
+@media print {
+  body { background: #fff; color: #000; max-width: none; padding: 0; }
+  .toolbar { display: none; }
+  h2 { border-bottom-color: #ccc; }
+  thead th { border-bottom-color: #000; }
+  tbody td { border-bottom-color: #ddd; }
+  td[contenteditable="true"]:empty::after { content: ""; }
+  textarea.field { border-color: #ccc; }
+  .product-header { border-bottom-color: #000; }
+  .tips-section { page-break-before: always; }
+}
+
+@media (max-width: 480px) {
+  body { padding: 24px 16px 48px; }
+  .toolbar { margin: -24px -16px 24px; padding: 10px 16px; }
+  h1 { font-size: 1.5rem; }
+  h2 { font-size: 1.2rem; }
+  table { font-size: 0.82rem; }
+  thead th, tbody td { padding: 8px 10px; }
+}
+  </style>
+</head>
+<body>
+
+  <div class="toolbar" id="toolbar">
+    <div class="toolbar-left">
+      <span id="save-indicator"></span>
+    </div>
+    <div class="toolbar-right">
+      <button id="btn-clear">Clear All</button>
+      <button id="btn-print" class="primary">Save / Print PDF</button>
+    </div>
+  </div>
+
+  <div class="product-header">
+    <div class="brand">Governoble.online</div>
+    <h1>Client Proposal Kit</h1>
+  </div>
+
+  <h2>Discovery Questionnaire</h2>
+
+  <p>The proposal you send is only as good as the discovery conversation that precedes it. Use these frameworks to run a thorough discovery &mdash; before you ever open a blank document.</p>
+
+  <hr>
+
+  <h2>Template 1: General Discovery &mdash; Any Service Business</h2>
+
+  <p>Use this for consulting, agencies, freelancers, or any service where you need to understand the client's situation before proposing a solution.</p>
+
+  <hr>
+
+  <h3>Before the Call</h3>
+
+  <p>Send this to the prospect 24 hours before your discovery call:</p>
+
+  <blockquote>
+    <p>Hi [Name],</p>
+    <p>Looking forward to our call on [day/time]. To make the most of our time together, it would help if you could think through a few things beforehand &mdash; no need to write anything formal, just have these top of mind:</p>
+    <ol>
+      <li>What's the main problem or opportunity you're trying to address?</li>
+      <li>What have you already tried?</li>
+      <li>What does success look like for you &mdash; how will you know this worked?</li>
+    </ol>
+    <p>Talk soon.</p>
+    <p>[Your Name]</p>
+  </blockquote>
+
+  <hr>
+
+  <h3>Discovery Call Framework</h3>
+
+  <p>Run through these in order. The first half is about their world; the second half is about fit. Budget 45&ndash;60 minutes.</p>
+
+  <h4>1. Situation (5 min)</h4>
+  <ul>
+    <li>Tell me about your business. What do you do and who do you serve?</li>
+    <li>How big is your team? What does your org look like?</li>
+    <li>How long have you been operating?</li>
+  </ul>
+
+  <h4>2. Problem (10 min)</h4>
+  <ul>
+    <li>What prompted you to reach out now? What changed?</li>
+    <li>How long has this been an issue?</li>
+    <li>What's the impact &mdash; lost revenue, wasted time, missed opportunities?</li>
+    <li>Who else on your team is affected by this?</li>
+  </ul>
+
+  <h4>3. Prior Attempts (5 min)</h4>
+  <ul>
+    <li>What have you tried so far to solve this?</li>
+    <li>What worked? What didn't?</li>
+    <li>Have you worked with someone like me/us before? How did that go?</li>
+  </ul>
+
+  <h4>4. Desired Outcome (10 min)</h4>
+  <ul>
+    <li>If we're wildly successful, what does that look like in 6 months?</li>
+    <li>What specific metrics or outcomes would make this a win?</li>
+    <li>What would make you feel like this was money well spent?</li>
+  </ul>
+
+  <h4>5. Constraints (5 min)</h4>
+  <ul>
+    <li>What's your timeline? Is there a hard deadline?</li>
+    <li>Who makes the final decision on this? Is anyone else involved in the approval?</li>
+    <li>Do you have a budget range in mind? (See the pricing guide for how to handle this question.)</li>
+  </ul>
+
+  <h4>6. Fit &amp; Process (10 min)</h4>
+  <ul>
+    <li>How do you prefer to communicate &mdash; email, Slack, calls?</li>
+    <li>How involved do you want to be in the day-to-day, or do you prefer a hands-off approach?</li>
+    <li>Is there anything that would be a dealbreaker for you in working together?</li>
+  </ul>
+
+  <h4>7. Next Steps (5 min)</h4>
+  <ul>
+    <li>Based on what we've discussed, I think I can help. Here's what I'd like to do next: [outline your proposal timeline]</li>
+    <li>I'll have a proposal to you by [date]. Does that work?</li>
+    <li>Is there anyone else who should review the proposal before we discuss it?</li>
+  </ul>
+
+  <hr>
+
+  <h3>Post-Call Notes Template</h3>
+
+  <p>Fill this out immediately after the call. This becomes the foundation of your proposal.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th style="width:35%">Field</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Prospect name</strong></td><td contenteditable="true" data-placeholder="Enter prospect name"></td></tr>
+        <tr><td><strong>Company</strong></td><td contenteditable="true" data-placeholder="Enter company name"></td></tr>
+        <tr><td><strong>Date of call</strong></td><td contenteditable="true" data-placeholder="Enter date"></td></tr>
+        <tr><td><strong>Primary contact</strong></td><td contenteditable="true" data-placeholder="Name, email, phone"></td></tr>
+        <tr><td><strong>Decision maker(s)</strong></td><td contenteditable="true" data-placeholder="Who approves this?"></td></tr>
+        <tr><td><strong>Core problem</strong></td><td contenteditable="true" data-placeholder="In their words"></td></tr>
+        <tr><td><strong>Impact of the problem</strong></td><td contenteditable="true" data-placeholder="Revenue, time, opportunity cost"></td></tr>
+        <tr><td><strong>What they've tried</strong></td><td contenteditable="true" data-placeholder="Prior attempts and results"></td></tr>
+        <tr><td><strong>Desired outcome (in their words)</strong></td><td contenteditable="true" data-placeholder="What success looks like"></td></tr>
+        <tr><td><strong>Success metrics</strong></td><td contenteditable="true" data-placeholder="Specific measurable outcomes"></td></tr>
+        <tr><td><strong>Timeline</strong></td><td contenteditable="true" data-placeholder="Deadlines or preferences"></td></tr>
+        <tr><td><strong>Budget range</strong></td><td contenteditable="true" data-placeholder="What they shared"></td></tr>
+        <tr><td><strong>Communication preference</strong></td><td contenteditable="true" data-placeholder="Email, Slack, calls, etc."></td></tr>
+        <tr><td><strong>Dealbreakers / concerns</strong></td><td contenteditable="true" data-placeholder="Anything flagged"></td></tr>
+        <tr><td><strong>Competitors / alternatives they're considering</strong></td><td contenteditable="true" data-placeholder="Other options on the table"></td></tr>
+        <tr><td><strong>Proposal due by</strong></td><td contenteditable="true" data-placeholder="Deadline"></td></tr>
+        <tr><td><strong>Follow-up date</strong></td><td contenteditable="true" data-placeholder="Next touch point"></td></tr>
+        <tr><td><strong>My gut read (1-10 likelihood of closing)</strong></td><td contenteditable="true" data-placeholder="1-10"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr>
+
+  <h2>Template 2: Project-Specific Discovery &mdash; Scoped Engagements</h2>
+
+  <p>Use this when the prospect has a specific project in mind (a website, a marketing campaign, a system implementation) rather than ongoing services.</p>
+
+  <hr>
+
+  <h3>Project Discovery Questions</h3>
+
+  <h4>The What</h4>
+  <ul>
+    <li>Describe the project in your own words. What are you trying to build or accomplish?</li>
+    <li>What does "done" look like? How will we know the project is finished?</li>
+    <li>Are there examples of what you're looking for? (Competitors, references, inspiration)</li>
+  </ul>
+
+  <h4>The Why</h4>
+  <ul>
+    <li>Why now? What happens if you delay this by 3&ndash;6 months?</li>
+    <li>Who is the end user or audience for this project?</li>
+    <li>What business outcome does this project drive? (Revenue, efficiency, compliance, brand)</li>
+  </ul>
+
+  <h4>The How</h4>
+  <ul>
+    <li>Do you have existing assets we'd work with? (Brand guidelines, content, data, systems)</li>
+    <li>Are there technical requirements or constraints? (Platform, integrations, security)</li>
+    <li>Who on your team will be involved? What's their role?</li>
+  </ul>
+
+  <h4>The When</h4>
+  <ul>
+    <li>Is there a launch date or deadline?</li>
+    <li>What's driving that timeline &mdash; event, season, contractual obligation, or preference?</li>
+    <li>Are there milestones or phases you'd want to see along the way?</li>
+  </ul>
+
+  <h4>The How Much</h4>
+  <ul>
+    <li>Have you budgeted for this project? What range are you working within?</li>
+    <li>How do you think about ROI for something like this?</li>
+    <li>Is this funded from an existing budget or does it need separate approval?</li>
+  </ul>
+
+  <hr>
+
+  <h2>Template 3: Retainer/Ongoing Services Discovery</h2>
+
+  <p>Use this when the prospect is looking for ongoing support rather than a one-time project.</p>
+
+  <hr>
+
+  <h3>Retainer Discovery Questions</h3>
+
+  <h4>Current State</h4>
+  <ul>
+    <li>Walk me through what a typical [week/month] looks like for the function I'd be supporting.</li>
+    <li>Who handles this work right now? What's their capacity?</li>
+    <li>What's falling through the cracks?</li>
+  </ul>
+
+  <h4>Scope Definition</h4>
+  <ul>
+    <li>If you could hand off 5 things tomorrow, what would they be?</li>
+    <li>Of those, which ones are urgent and which are important but not urgent?</li>
+    <li>What do you absolutely need to keep in-house vs. what can I fully own?</li>
+  </ul>
+
+  <h4>Working Relationship</h4>
+  <ul>
+    <li>How many hours per week/month do you think you need?</li>
+    <li>Do you need availability during specific hours, or is async okay?</li>
+    <li>How do you want to track what I'm working on? (Reports, tool access, weekly calls)</li>
+  </ul>
+
+  <h4>Success Criteria</h4>
+  <ul>
+    <li>At the end of Month 1, what would make you glad you hired me?</li>
+    <li>At the end of Month 3?</li>
+    <li>What would cause you to end the engagement?</li>
+  </ul>
+
+  <hr>
+
+  <div class="tips-section">
+    <h2>Tips</h2>
+    <ul>
+      <li><strong>Discovery is not a pitch.</strong> You're there to listen. If you're talking more than 30% of the time, you're doing it wrong.</li>
+      <li><strong>Write down their exact words.</strong> When the proposal echoes their language back to them, it feels custom &mdash; because it is.</li>
+      <li><strong>Ask "What else?" at least twice.</strong> The first answer is the surface answer. The real problem usually comes out on the second or third follow-up.</li>
+      <li><strong>Don't skip the budget question.</strong> Asking about budget isn't pushy &mdash; it's respectful of both your time. You need to know if there's a fit before you spend hours writing a proposal.</li>
+      <li><strong>Get the decision-making process clear.</strong> "Who else needs to approve this?" prevents the proposal from disappearing into a forwarded email chain you never hear from again.</li>
+      <li><strong>Send a summary within 24 hours.</strong> A quick "here's what I heard" email after the discovery call confirms alignment and shows professionalism. It also creates a paper trail if scope creeps later.</li>
+    </ul>
+  </div>
+
+  <div class="product-footer">
+    &copy; 2026 Governoble. All rights reserved.
+  </div>
+
+  <script>
+// Governoble Interactive Template Engine
+(function() {
+  var STORAGE_KEY = 'governoble_' + document.title.replace(/[^a-z0-9]/gi, '_');
+
+  function saveState() {
+    var state = {};
+    document.querySelectorAll('[contenteditable="true"]').forEach(function(el, i) {
+      if (!el.classList.contains('placeholder') && el.textContent.trim()) {
+        state['edit_' + i] = el.innerHTML;
+      }
+    });
+    document.querySelectorAll('input[type="checkbox"]').forEach(function(el, i) {
+      state['check_' + i] = el.checked;
+    });
+    document.querySelectorAll('input[type="radio"]').forEach(function(el, i) {
+      state['radio_' + i] = el.checked;
+    });
+    document.querySelectorAll('textarea').forEach(function(el, i) {
+      state['textarea_' + i] = el.value;
+    });
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      showSaveIndicator();
+    } catch(e) {}
+  }
+
+  function restoreState() {
+    var stored;
+    try { stored = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch(e) {}
+    if (!stored) return;
+    document.querySelectorAll('[contenteditable="true"]').forEach(function(el, i) {
+      if (stored['edit_' + i]) {
+        el.innerHTML = stored['edit_' + i];
+        el.classList.remove('placeholder');
+      }
+    });
+    document.querySelectorAll('input[type="checkbox"]').forEach(function(el, i) {
+      if (stored['check_' + i] !== undefined) el.checked = stored['check_' + i];
+    });
+    document.querySelectorAll('input[type="radio"]').forEach(function(el, i) {
+      if (stored['radio_' + i] !== undefined) el.checked = stored['radio_' + i];
+    });
+    document.querySelectorAll('textarea').forEach(function(el, i) {
+      if (stored['textarea_' + i]) el.value = stored['textarea_' + i];
+    });
+  }
+
+  function showSaveIndicator() {
+    var el = document.getElementById('save-indicator');
+    if (!el) return;
+    el.textContent = 'Saved';
+    el.classList.add('visible');
+    setTimeout(function() { el.classList.remove('visible'); }, 1500);
+  }
+
+  var saveTimeout;
+  function debouncedSave() {
+    clearTimeout(saveTimeout);
+    saveTimeout = setTimeout(saveState, 800);
+  }
+
+  function setupPlaceholders() {
+    document.querySelectorAll('[contenteditable="true"]').forEach(function(el) {
+      var ph = el.getAttribute('data-placeholder');
+      if (!ph) return;
+      if (!el.textContent.trim()) {
+        el.textContent = ph;
+        el.classList.add('placeholder');
+      }
+      el.addEventListener('focus', function() {
+        if (el.classList.contains('placeholder')) {
+          el.textContent = '';
+          el.classList.remove('placeholder');
+        }
+      });
+      el.addEventListener('blur', function() {
+        if (!el.textContent.trim()) {
+          el.textContent = ph;
+          el.classList.add('placeholder');
+        }
+      });
+    });
+  }
+
+  function setupToolbar() {
+    document.getElementById('btn-print').addEventListener('click', function() { window.print(); });
+    document.getElementById('btn-clear').addEventListener('click', function() {
+      if (!confirm('Clear all entries and start fresh? This cannot be undone.')) return;
+      document.querySelectorAll('[contenteditable="true"]').forEach(function(el) {
+        el.innerHTML = '';
+        var ph = el.getAttribute('data-placeholder');
+        if (ph) { el.textContent = ph; el.classList.add('placeholder'); }
+      });
+      document.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(function(el) { el.checked = false; });
+      document.querySelectorAll('textarea').forEach(function(el) { el.value = ''; });
+      try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+    });
+  }
+
+  function init() {
+    setupPlaceholders();
+    setupToolbar();
+    restoreState();
+    document.addEventListener('input', function(e) {
+      if (e.target.matches('[contenteditable], textarea')) debouncedSave();
+    });
+    document.addEventListener('change', function(e) {
+      if (e.target.matches('input[type="checkbox"], input[type="radio"]')) debouncedSave();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+  </script>
+</body>
+</html>
